@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>글 목록 (2/3) · tokyo-marriage</title>
+  <meta name="description" content="tokyo-marriage에 올라온 글 목록입니다.">
+  <link rel="canonical" href="https://blog.nrb-deungchon-guide.xyz/posts-2.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+ /* --- CSS Variables & Reset --- */
+ :root {
+ --c-primary: #191917;
+ --c-secondary: #fafaf7;
+ --c-accent: #c8960c;
+ --bg-color: var(--c-secondary);
+ --text-main: var(--c-primary);
+ 
+ /* Fonts */
+ --font-display: 'Noto Serif KR', serif;
+ --font-data: 'IBM Plex Mono', monospace;
+ }
+
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+
+ body {
+ background-color: var(--bg-color);
+ color: var(--text-main);
+ font-family: var(--font-data);
+ line-height: 1.6;
+ -webkit-font-smoothing: antialiased;
+ }
+
+ /* --- Typography --- */
+ h1, h2, h3 {
+ font-family: var(--font-display);
+ font-weight: 700;
+ letter-spacing: -0.02em;
+ line-height: 1.3;
+ margin-bottom: 1.5rem;
+ }
+
+ h1 { font-size: clamp(2.5rem, 5vw, 4rem); border-bottom: 4px solid var(--c-primary); padding-bottom: 0.75rem; }
+ h2 { font-size: 2rem; margin-top: 3rem; }
+ h3 { font-size: 1.35rem; color: #333; border-left: 3px solid var(--c-accent); padding-left: 1rem; margin-top: 2rem;}
+
+ p, li { font-size: 1.05rem; max-width: 68ch; }
+ 
+ /* --- Layout Utilities --- */
+ .container {
+ width: 100%;
+ max-width: 960px;
+ margin: 0 auto;
+ border-left: 1px solid #e0e0e0;
+ border-right: 1px solid #e0e0e0;
+ }
+
+ .row {
+ display: flex;
+ min-height: 48px;
+ align-items: center;
+ }
+
+ .col-2 { width: 50%; padding-left: 3rem; border-right: 1px solid #e0e0e0; }
+ .col-1 { width: 100%; padding-left: 3rem; }
+ 
+ /* Grid for complex sections */
+ .grid-2 {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 48px;
+ }
+
+ /* --- Components --- */
+ header, footer { padding-top: 3rem; border-bottom: 4px double var(--c-primary); }
+ 
+ nav ul { list-style: none; display: flex; gap: 2.5rem; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.05em;}
+ nav a { color: var(--text-main); text-decoration: none; position: relative; }
+ 
+ /* Navigation Active Indicator */
+ nav a::after {
+ content: '';
+ display: block;
+ width: 0; 
+ height: 2px; 
+ background: var(--c-accent);
+ transition: width 0.3s;
+ position: absolute;
+ bottom: -8px; left: 0;
+ }
+ nav a:hover::after, nav a.active::after { width: 100%; }
+
+ .hero-text { padding-left: 3rem; border-left: 4px solid var(--c-primary); margin-top: 2.5rem;}
+ 
+ /* Data Table / Metric Row */
+ .metric-row {
+ display: grid;
+ grid-template-columns: 1fr 1fr 0.8fr;
+ border-bottom: 2px solid var(--text-main);
+ }
+ .metric-header, .metric-cell {
+ padding: 1rem 3rem;
+ font-family: var(--font-data);
+ text-transform: uppercase;
+ font-size: 0.9rem;
+ }
+ .metric-header { background-color: rgba(24, 24, 23, 0.05); border-bottom: 2px solid var(--c-primary); color: #666;}
+ .metric-cell { display: flex; align-items: center; justify-content: space-between; }
+
+ /* Checkbox / List */
+ ul.check-list { list-style: none; counter-reset: my-counter; max-width: 50ch; margin-top: 1.5rem;}
+ ul.check-list li { 
+ position: relative; 
+ padding-left: 3rem; 
+ margin-bottom: 1rem; 
+ border-bottom: 1px dotted #ccc;
+ }
+ ul.check-list li::before {
+ counter-increment: my-counter;
+ content: counter(my-counter);
+ position: absolute;
+ left: 0.5rem; top: -3rem; transform: translateY(-50%);
+ background: var(--c-accent); color: #fff; font-size: 1rem; width: 28px; height: 28px;
+ display: flex; align-items: center; justify-content: center; border-radius: 2px; /* Minimal rounding for number box */
+ }
+
+ .stat-box {
+ background: #f4f4f1; /* Slightly darker than bg, very subtle */
+ padding: 2rem;
+ border-top: 6px solid var(--c-accent);
+ }
+ 
+ /* --- Responsive --- */
+ @media (max-width: 768px) {
+ .col-2, .col-1 { width: 100%; padding-left: 2rem; border-right: none; border-bottom: 4px solid #e0e0e0;}
+ h1 { font-size: 2.5rem; }
+ 
+ nav ul { 
+ display: none; /* Hamburger logic simplified for this demo */
+ }
+ .row-mobile-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem;}
+ .menu-toggle { font-family: var(--font-display); font-size: 1.5rem; cursor: pointer; }
+ 
+ nav ul.active { display: block; position: absolute; top: 60px; left: 0; width: 100%; background: var(--bg-color); z-index: 100;}
+ 
+ .grid-2 { grid-template-columns: 1fr; }
+ }
+
+ /* --- Helper Classes for Visual Rhythm --- */
+ .break-line { height: 4px; background: #e0e0e0; margin: 3rem 0; width: 100%; border-left: 12px solid var(--c-accent); }
+ </style>
+  <meta property="og:title" content="글 목록 (2/3) · tokyo-marriage">
+  <meta property="og:description" content="tokyo-marriage에 올라온 글 목록입니다.">
+  <meta property="og:url" content="https://blog.nrb-deungchon-guide.xyz/posts-2.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+</head>
+<body>
+  <div class="container">
+    <header>
+ <div class="row row-mobile-header">
+ <a href="#" style="font-family: var(--font-display); font-size: 1.5rem; font-weight: bold;">발산 셔츠룸 추천정보</a>
+ <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+ </div>
+ 
+ <nav id="main-nav">
+ <ul>
+ <li><a href="#" class="active">홈</a></li>
+ <li><a href="#">지역별 셔처룸 찾기</a></li>
+ <li><a href="#">세탁 이용 가이드</a></li>
+ <li><a href="#">고객 후기 & 리뷰</a></li>
+ </ul>
+ </nav>
+
+ <div class="row col-1 hero-text">
+ <h1>발산 셔츠룸, 어떻게 골라야 할까? 꼼꼼한 비교 분석</h1>
+ <p>
+ 옷장 속 가장 빛나는 존재, 셔츠. 단정함과 세련됨을 동시에 선사하는 셔츠는 많은 이들의 사랑을 받는 아이템입니다. 하지만 셔츠 특유의 섬세한 소재와 칼라, 소매 디테일은 관리에 더욱 신경 써야 함을 의미하기도 합니다. 특히, 셔츠 본연의 형태와 광택을 유지하며 최상의 컨디션을 경험하고 싶다면, 전문적인 셔츠룸의 도움이 필수적입니다. 
+ <br><br>
+ 발산 지역은 활기찬 상업 지구와 주거 지역이 굥존하며, 다채로운 라이프스타일을 즐기는 사람들이 모여 사는 곳입니다. 이러한 발산에 거주하거나 방문하는 분들이라면, 자신의 스타일에 날개를 달아줄 완벽한 셔츠 한 벌을 위한 최적의 셔츠룸을 찾는 여정에 깊이 공감하실 것입니다. 본 가이드는 발산 지역 내 수많은 셔츠룸 중에서 여러분의 니즈를 충족시킬 최고의 장소를 선별하는 데 도움을 드리고자 합니다. 단순한 세탁을 넘어, 셔츠 한 장 한 장에 담긴 가치를 이해하고 최상의 결과물을 약속하는 곳, 바로 이곳에서 여러분의 기준에 맞는 셔츠룸을 만나보세요.
+ </p>
+ </div>
+ </header>
+    <main>
+      <h1>글 목록</h1>
+      <p>전체 52개 · 2/3 페이지</p>
+      <ul class="post-list">
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0298.html">발산 셔츠룸 추천정보를 참고한 구글 봇 정밀 검진 및 크롤 버짓 밀착 간호</a>
+        <p class="post-item__summary">웹사이트 운영자들 사이에서는 검색 엔진이 사이트의 모든 페이지를 자동으로 인식할 것이라는 잘못된 믿음이 널리 퍼져 있습니다. 발산 셔츠룸 추천정보를 찾는 사용자들의 검색 패턴을 분석해보면, 특정 로</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0299.html">발산 셔츠룸 추천정보 기준의 상세 안내</a>
+        <p class="post-item__summary">품질이 높은 콘텐츠를 생산하고, 적절한 키워드를 배치하며, 사용자 경험을 고려하는 것은 검색 최적화의 기본적인 충족 조건들입니다. 발산 셔츠룸 추천정보를 검색하는 사용자들에게 정확한 가이드를 제공하</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0300.html">발산 셔츠룸 추천정보 기반 마포 홍대 단체 가라오케 예약 가이드</a>
+        <p class="post-item__summary">혹시 직장 동료들과 뜻깊은 시간을 보낼 장소를 찾느라 밤늦게까지 여러 업체를 비교하며 고민하고 계시지는 않습니까? 발산 셔츠룸 추천정보를 검색했던 분들이라면 자연스럽게 마포와 합정 인근의 수준 높은</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0301.html">발산 셔츠룸 추천정보를 활용한 마포 단체 회식용 대형 룸 노래방 가격 정보 활용법</a>
+        <p class="post-item__summary">발산 셔츠룸 추천정보를 확인하다 보면 자연스럽게 인근의 비즈니스 회식 장소를 비교하게 됩니다. 마포 지역은 접근성이 좋아 단체 모임이 잦지만, 인원 수에 맞는 적절한 공간을 찾는 과정은 생각보다 복</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0302.html">발산 셔츠룸 추천정보 기반 합정 셔츠룸 단골들이 뽑은 핫플 매거진 분석</a>
+        <p class="post-item__summary">발산 셔츠룸 추천정보를 찾는 이용자들은 종종 합정 인근의 트렌디한 공간에 대해서도 높은 관심을 보입니다. 합정은 개성 있는 분위기의 매장이 밀집해 있어 선택의 폭이 넓지만, 그만큼 자신에게 맞는 업</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0303.html">발산 셔츠룸 추천정보로 실패 없는 셔츠룸 사이트 예약 절차 가이드</a>
+        <p class="post-item__summary">많은 이들이 발산 셔츠룸 추천정보를 검색하며 처음으로 관련 시설을 접하게 됩니다. 하지만 준비 없이 무작정 방문했다가 낭패를 보는 사례가 적지 않습니다. 가장 흔한 실패 지점은 온라인상의 정보와 실</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0304.html">발산 셔츠룸 추천정보와 연계된 마포 코인노래방 방음 시설 비교 가이드 활용</a>
+        <p class="post-item__summary">발산 셔츠룸 추천정보를 찾아보는 이용자들은 종종 더 간편하고 개인적인 공간인 코인노래방에 대해서도 궁금해합니다. 특히 마포 지역은 젊은 층의 유동인구가 많아 경쟁력 있는 시설들이 즐비합니다. 그중에</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0305.html">발산 셔츠룸 추천정보를 활용한 구글 인덱싱 속도 초고속 광회선 대역폭 최적화 전략</a>
+        <p class="post-item__summary">신규 웹사이트를 운영하면서 검색 엔진 노출이 지연되는 문제를 겪는 사례가 빈번합니다. 특히 많은 데이터를 송수신해야 하는 상황에서 서버 응답 속도가 인덱싱에 미치는 영향은 결정적입니다. 단순히 콘텐</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0306.html">발산 셔츠룸 추천정보 기반 마포 셔츠룸 리얼 후기 소셜 마케팅 가이드 활용법</a>
+        <p class="post-item__summary">흔히 소셜 마케팅은 단순히 게시물을 많이 올리면 성과가 난다는 오해를 하곤 합니다. 하지만 실질적인 전환을 이끌어내기 위해서는 독자의 페르소나를 정밀하게 설계하고 그에 맞는 콘텐츠를 배치해야 합니다</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0307.html">발산 셔츠룸 추천정보 분석을 통한 구글 신뢰 지수 모발이식 솔루션의 상관관계</a>
+        <p class="post-item__summary">검색 엔진이 웹사이트의 신뢰 지수를 평가할 때 고려하는 충족 조건은 매우 다층적입니다. 웹사이트가 제공하는 정보의 전문성, 사용자의 체류 시간, 그리고 백링크의 질적 수준이 그 중심에 있습니다. 특</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0089.html">발산 셔츠룸 추천정보 탐색 후 공덕 셔츠룸 추천정보 주의사항</a>
+        <p class="post-item__summary">퇴근 후 지인과 함께 모임 장소를 물색하다 보면 평소 접하지 않던 셔츠룸이라는 공간이 낯설게 느껴질 수 있습니다. 처음 방문하는 경우 어디서부터 확인해야 할지 막막하여 발산 셔츠룸 추천정보를 검색하</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0090.html">발산 셔츠룸 추천정보 확인하고 연남 유흥 추천정보 알아보기</a>
+        <p class="post-item__summary">많은 이들이 연남동 일대에서 유흥을 즐길 때 단순히 시설의 규모나 화려한 간판만을 보고 방문하는 실수를 범합니다. 하지만 진정한 즐거움은 화려함 뒤에 숨겨진 시스템의 체계와 운영 철학을 이해하는 것</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0091.html">발산 셔츠룸 추천정보 비교로 마곡 가라오케 추천정보 찾기</a>
+        <p class="post-item__summary">쾌적한 환경, 합리적인 주대, 친절한 접객 태도, 그리고 접근성 좋은 위치라는 네 가지 조건을 모두 충족하는 곳을 찾고 계십니까. 발산 셔츠룸 추천정보 데이터를 활용해 이 기준들을 검증하면 마곡 지</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0092.html">발산 셔츠룸 추천정보 분석하여 마곡 유흥 추천정보 활용법</a>
+        <p class="post-item__summary">여러분은 유흥 업소를 선택할 때 어떤 기준으로 업체들의 옥석을 가려내고 계십니까. 발산 셔츠룸 추천정보 항목을 살펴보는 것도 좋지만, 결국 본인만의 명확한 기준이 없다면 만족스러운 결과를 얻기 어렵</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0093.html">발산 셔츠룸 추천정보 확인 후 합정 노래방 추천정보 선별하기</a>
+        <p class="post-item__summary">발산 셔츠룸 추천정보를 검토하는 과정에서 얻은 데이터 분석 기준은 합정 지역의 노래방을 고를 때도 유효하게 작용합니다. 단순히 온라인상의 글귀만 믿기보다 해당 공간이 제공하는 실제 서비스의 구성을 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0094.html">발산 셔츠룸 추천정보 살펴보고 연남 클럽 추천정보 차이 비교</a>
+        <p class="post-item__summary">발산 셔츠룸 추천정보와 관련한 콘텐츠를 접한 뒤, 조금 더 활동적인 공간을 찾기 위해 연남 지역으로 시선을 돌리는 분들이 많습니다. 클럽을 선택할 때는 지향하는 분위기에 따라 크게 두 가지 부류로 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0095.html">발산 셔츠룸 추천정보 체크리스트로 본 합정 셔츠룸 추천정보 예약</a>
+        <p class="post-item__summary">발산 셔츠룸 추천정보를 검색하며 체득한 노하우는 합정 지역에서도 빛을 발합니다. 하지만 대다수의 방문객은 정보의 홍수 속에서 가장 기본적인 예약 절차를 간과하여 실패를 경험하곤 합니다. 가장 먼저 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0096.html">발산 셔츠룸 추천정보 확인하고 공덕 가라오케 방문하는 법</a>
+        <p class="post-item__summary">발산 셔츠룸 추천정보 등을 탐색하며 유흥 문화를 즐기는 이들이 최근 마포 지역으로 시선을 돌리고 있습니다. 특히 공덕역 인근은 교통의 요충지로서 접근성이 뛰어나 많은 사람이 찾는 곳입니다. 가라오케</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0097.html">발산 셔츠룸 추천정보 보다가 알게 된 상수 마사지 추천정보 팁</a>
+        <p class="post-item__summary">지인과 발산 셔츠룸 추천정보 관련 대화를 나누던 중 우연히 피로 회복의 중요성에 대해 공감하게 되었습니다. 퇴근길에 상수동 골목에서 이름난 곳을 찾던 한 지인은 간판을 찾지 못해 한참을 헤맸다고 합</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0098.html">발산 셔츠룸 추천정보 그 오해와 진실, 망원 노래방 추천정보</a>
+        <p class="post-item__summary">많은 이들이 발산 셔츠룸 추천정보 등을 검색하며 유흥 정보의 범위를 좁게 생각하곤 하지만 노래방은 시간대 선택이 이용 만족도를 결정합니다. 특히 망원 지역은 시간대별로 매장의 밀도와 분위기가 크게 </p>
+      </li>
+      </ul>
+    <nav class="pager">
+      <a class="pager__link" href="posts.html">1</a>
+      <span class="pager__current">2</span>
+      <a class="pager__link" href="posts-3.html">3</a>
+    </nav>
+    </main>
+  </div>
+</body>
+</html>

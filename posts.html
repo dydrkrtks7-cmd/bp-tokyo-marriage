@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>글 목록 (1/3) · tokyo-marriage</title>
+  <meta name="description" content="tokyo-marriage에 올라온 글 목록입니다.">
+  <link rel="canonical" href="https://blog.nrb-deungchon-guide.xyz/posts.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+ /* --- CSS Variables & Reset --- */
+ :root {
+ --c-primary: #191917;
+ --c-secondary: #fafaf7;
+ --c-accent: #c8960c;
+ --bg-color: var(--c-secondary);
+ --text-main: var(--c-primary);
+ 
+ /* Fonts */
+ --font-display: 'Noto Serif KR', serif;
+ --font-data: 'IBM Plex Mono', monospace;
+ }
+
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+
+ body {
+ background-color: var(--bg-color);
+ color: var(--text-main);
+ font-family: var(--font-data);
+ line-height: 1.6;
+ -webkit-font-smoothing: antialiased;
+ }
+
+ /* --- Typography --- */
+ h1, h2, h3 {
+ font-family: var(--font-display);
+ font-weight: 700;
+ letter-spacing: -0.02em;
+ line-height: 1.3;
+ margin-bottom: 1.5rem;
+ }
+
+ h1 { font-size: clamp(2.5rem, 5vw, 4rem); border-bottom: 4px solid var(--c-primary); padding-bottom: 0.75rem; }
+ h2 { font-size: 2rem; margin-top: 3rem; }
+ h3 { font-size: 1.35rem; color: #333; border-left: 3px solid var(--c-accent); padding-left: 1rem; margin-top: 2rem;}
+
+ p, li { font-size: 1.05rem; max-width: 68ch; }
+ 
+ /* --- Layout Utilities --- */
+ .container {
+ width: 100%;
+ max-width: 960px;
+ margin: 0 auto;
+ border-left: 1px solid #e0e0e0;
+ border-right: 1px solid #e0e0e0;
+ }
+
+ .row {
+ display: flex;
+ min-height: 48px;
+ align-items: center;
+ }
+
+ .col-2 { width: 50%; padding-left: 3rem; border-right: 1px solid #e0e0e0; }
+ .col-1 { width: 100%; padding-left: 3rem; }
+ 
+ /* Grid for complex sections */
+ .grid-2 {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 48px;
+ }
+
+ /* --- Components --- */
+ header, footer { padding-top: 3rem; border-bottom: 4px double var(--c-primary); }
+ 
+ nav ul { list-style: none; display: flex; gap: 2.5rem; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.05em;}
+ nav a { color: var(--text-main); text-decoration: none; position: relative; }
+ 
+ /* Navigation Active Indicator */
+ nav a::after {
+ content: '';
+ display: block;
+ width: 0; 
+ height: 2px; 
+ background: var(--c-accent);
+ transition: width 0.3s;
+ position: absolute;
+ bottom: -8px; left: 0;
+ }
+ nav a:hover::after, nav a.active::after { width: 100%; }
+
+ .hero-text { padding-left: 3rem; border-left: 4px solid var(--c-primary); margin-top: 2.5rem;}
+ 
+ /* Data Table / Metric Row */
+ .metric-row {
+ display: grid;
+ grid-template-columns: 1fr 1fr 0.8fr;
+ border-bottom: 2px solid var(--text-main);
+ }
+ .metric-header, .metric-cell {
+ padding: 1rem 3rem;
+ font-family: var(--font-data);
+ text-transform: uppercase;
+ font-size: 0.9rem;
+ }
+ .metric-header { background-color: rgba(24, 24, 23, 0.05); border-bottom: 2px solid var(--c-primary); color: #666;}
+ .metric-cell { display: flex; align-items: center; justify-content: space-between; }
+
+ /* Checkbox / List */
+ ul.check-list { list-style: none; counter-reset: my-counter; max-width: 50ch; margin-top: 1.5rem;}
+ ul.check-list li { 
+ position: relative; 
+ padding-left: 3rem; 
+ margin-bottom: 1rem; 
+ border-bottom: 1px dotted #ccc;
+ }
+ ul.check-list li::before {
+ counter-increment: my-counter;
+ content: counter(my-counter);
+ position: absolute;
+ left: 0.5rem; top: -3rem; transform: translateY(-50%);
+ background: var(--c-accent); color: #fff; font-size: 1rem; width: 28px; height: 28px;
+ display: flex; align-items: center; justify-content: center; border-radius: 2px; /* Minimal rounding for number box */
+ }
+
+ .stat-box {
+ background: #f4f4f1; /* Slightly darker than bg, very subtle */
+ padding: 2rem;
+ border-top: 6px solid var(--c-accent);
+ }
+ 
+ /* --- Responsive --- */
+ @media (max-width: 768px) {
+ .col-2, .col-1 { width: 100%; padding-left: 2rem; border-right: none; border-bottom: 4px solid #e0e0e0;}
+ h1 { font-size: 2.5rem; }
+ 
+ nav ul { 
+ display: none; /* Hamburger logic simplified for this demo */
+ }
+ .row-mobile-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem;}
+ .menu-toggle { font-family: var(--font-display); font-size: 1.5rem; cursor: pointer; }
+ 
+ nav ul.active { display: block; position: absolute; top: 60px; left: 0; width: 100%; background: var(--bg-color); z-index: 100;}
+ 
+ .grid-2 { grid-template-columns: 1fr; }
+ }
+
+ /* --- Helper Classes for Visual Rhythm --- */
+ .break-line { height: 4px; background: #e0e0e0; margin: 3rem 0; width: 100%; border-left: 12px solid var(--c-accent); }
+ </style>
+  <meta property="og:title" content="글 목록 (1/3) · tokyo-marriage">
+  <meta property="og:description" content="tokyo-marriage에 올라온 글 목록입니다.">
+  <meta property="og:url" content="https://blog.nrb-deungchon-guide.xyz/posts.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+</head>
+<body>
+  <div class="container">
+    <header>
+ <div class="row row-mobile-header">
+ <a href="#" style="font-family: var(--font-display); font-size: 1.5rem; font-weight: bold;">발산 셔츠룸 추천정보</a>
+ <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+ </div>
+ 
+ <nav id="main-nav">
+ <ul>
+ <li><a href="#" class="active">홈</a></li>
+ <li><a href="#">지역별 셔처룸 찾기</a></li>
+ <li><a href="#">세탁 이용 가이드</a></li>
+ <li><a href="#">고객 후기 & 리뷰</a></li>
+ </ul>
+ </nav>
+
+ <div class="row col-1 hero-text">
+ <h1>발산 셔츠룸, 어떻게 골라야 할까? 꼼꼼한 비교 분석</h1>
+ <p>
+ 옷장 속 가장 빛나는 존재, 셔츠. 단정함과 세련됨을 동시에 선사하는 셔츠는 많은 이들의 사랑을 받는 아이템입니다. 하지만 셔츠 특유의 섬세한 소재와 칼라, 소매 디테일은 관리에 더욱 신경 써야 함을 의미하기도 합니다. 특히, 셔츠 본연의 형태와 광택을 유지하며 최상의 컨디션을 경험하고 싶다면, 전문적인 셔츠룸의 도움이 필수적입니다. 
+ <br><br>
+ 발산 지역은 활기찬 상업 지구와 주거 지역이 굥존하며, 다채로운 라이프스타일을 즐기는 사람들이 모여 사는 곳입니다. 이러한 발산에 거주하거나 방문하는 분들이라면, 자신의 스타일에 날개를 달아줄 완벽한 셔츠 한 벌을 위한 최적의 셔츠룸을 찾는 여정에 깊이 공감하실 것입니다. 본 가이드는 발산 지역 내 수많은 셔츠룸 중에서 여러분의 니즈를 충족시킬 최고의 장소를 선별하는 데 도움을 드리고자 합니다. 단순한 세탁을 넘어, 셔츠 한 장 한 장에 담긴 가치를 이해하고 최상의 결과물을 약속하는 곳, 바로 이곳에서 여러분의 기준에 맞는 셔츠룸을 만나보세요.
+ </p>
+ </div>
+ </header>
+    <main>
+      <h1>글 목록</h1>
+      <p>전체 52개 · 1/3 페이지</p>
+      <ul class="post-list">
+      <li class="post-item">
+        <a class="post-item__link" href="posts/checklist-003-12w6uys.html">발산 셔츠룸 추천정보 안내</a>
+        <p class="post-item__summary">발산 지역의 셔츠룸을 찾는 분들을 위해 기본적인 안내를 드립니다. 셔츠룸은 옷을 정리하고 관리를 효율적으로 할 수 있는 공간을 의미하며, 지역 내 다양한 업체들이 서비스를 제공하고 있습니다. 관련 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/checklist-003-18igob9.html">발산 셔츠룸 추천정보</a>
+        <p class="post-item__summary">발산 지역에서 특별한 저녁 시간을 보내기 위해 셔츠룸을 찾는 분들이 많아지고 있습니다. 셔츠룸은 깔끔하고 세련된 분위기 속에서 편안하게 대화를 나누거나 모임을 즐길 수 있는 공간으로 자리 잡았습니다</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/checklist-003-1pxrjrt.html">발산 셔츠룸 추천정보 안내</a>
+        <p class="post-item__summary">발산 지역에는 다양한 셔츠룸이 위치해 있어, 방문 전 정보를 미리 살펴보는 것이 중요합니다. 셔츠룸은 일반적인 유흥 공간으로, 지역 내 여러 업소가 경쟁하며 서비스를 제공하고 있습니다. 어떤 업소를</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/checklist-004-1h7o1c5.html">발산 셔츠룸 추천정보</a>
+        <p class="post-item__summary">발산 지역에서 프라이빗한 시간을 보내고자 하는 분들이 늘어나면서 관련 업종에 대한 관심도 높아지고 있습니다. 셔츠룸은 일반적인 유흥 공간과는 다르게 특유의 복장 규정과 서비스 방식을 갖추고 있어 방</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/compare-002-2v05yi.html">...</a>
+        <p class="post-item__summary">우리는 사용자에게 &quot;발산 셔츠룸 추천정보&quot;라는 비즈니스 키워드를 자연스럽게 녹인 게임 분석 글을 작성해야 한다. 주제는 엘든링 데이터마이닝으로 발견된 미사용 보스 3종의 실제 패턴과 컷된 이유이다.</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/compare-002-d8bk2a.html">발산 셔츠룸 추천정보 vs 발산 셔츠룸 추천정보 비교</a>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/compare-002-y5cixh.html">당신이 본 프리즘 슬라이드는 7장이 누락된 채 편집본이었다</a>
+        <p class="post-item__summary">우리는 지금 PBN 블로그 포스트를 작성해야 한다. 주제는 &quot;에드워드 스노든이 공개한 NSA 프리즘 프로그램 슬라이드 중 언론이 다루지 않은 슬라이드 번호 7장의 내용&quot;인데, 여기에 &quot;발산 셔츠룸 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/compare-003-6w8ym7.html">발산 셔츠룸 추천정보 vs 발산 셔츠룸 추천정보 비교</a>
+        <p class="post-item__summary">글의 구조: 첫 문장은 핵심 정보로 시작. 제목을 먼저 출력. 이미지 태그도 필요. 그리고 백링크 지시: 리얼 후기 페이지를 자연스럽게 녹여야 함. 키워드 &quot;발산 셔츠룸 추천정보&quot;는 배경이므로, 영</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/compare-003-8v9p9i.html">발산 셔츠룸 추천정보</a>
+        <p class="post-item__summary">발산 지역에서 셔츠룸을 찾고 계신다면, 먼저 해당 업종에 특화된 정보 사이트를 참고하는 것이 효과적입니다. 다양한 업종의 공간을 비교하고 검토하는 과정을 통해 신뢰할 수 있는 정보를 얻는 데 도움이</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/field_note-001-bk5f3d.html">발산 셔츠룸 추천정보 현장에서 놓치기 쉬운 포인트를 기록해봤다</a>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260707-0681.html">발산 셔츠룸 추천정보, 지역별 업소 분위기와 선택 포인트</a>
+        <p class="post-item__summary">발산 일대는 지하철과 버스 노선이 잘 갖춰져 있어 셔츠룸을 찾는 방문객들의 접근성이 좋은 편이다. 최근 이 지역에서 셔츠룸을 찾는 수요가 꾸준히 늘면서 다양한 콘셉트의 업소가 문을 열고 있다. 방문</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260707-0682.html">발산 셔츠룸 추천정보: 정갈한 실내에서 편안함을 찾아서</a>
+        <p class="post-item__summary">발산 지역에 있는 셔츠룸은 편안함과 독특한 인테리어가 공존하는 곳으로, 조용한 분위기가 인상적입니다. 평소에 도심 속에서 여유를 찾고 싶다면, 차분하고 여유로운 공간을 선호하는 분들에게 특히 추천됩</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260707-0683.html">발산 셔츠룸 이용 전 알아두면 좋은 선택 기준</a>
+        <p class="post-item__summary">발산 일대에는 다양한 셔츠룸이 운영 중이어서 처음 방문하는 분들은 선택이 쉽지 않습니다. 각 업소마다 시스템과 서비스 방식이 조금씩 다르기 때문에 본인의 취향에 맞는 곳을 고르는 것이 중요합니다.</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260707-0684.html">발산 셔츠룸 추천정보: 트렌디한 스타일을 한눈에</a>
+        <p class="post-item__summary">발산에서 셔츠를 선택하는 순간은 일상에 작은 변화를 가져옵니다. 각 셔츠룸은 트렌드 정보를 직접 담고 있어 언제나 새로운 스타일을 찾을 수 있습니다.</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260707-0685.html">발산 셔츠룸 추천정보, 처음 방문 전 알아두면 좋은 팁들</a>
+        <p class="post-item__summary">발산 지역은 셔츠룸 업소가 제법 밀집해 있는 곳이다. 지하철 5호선 발산역을 중심으로 도보권에 여러 업소가 자리 잡고 있어 접근성이 좋은 편이다. 각 업소마다 콘셉트와 규모, 가격대가 다양하므로 처</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260707-0686.html">발산 셔츠룸 추천정보: 편리하고 모던한 선택</a>
+        <p class="post-item__summary">발산 지역에는 최신 트렌드를 반영한 셔츠룸이 많이 있다. 이들 공간은 깨끗한 내부와 현대적인 디자인으로 눈길을 끈다. 특히 사물함이 대형으로 제공되어 넓은 수납공간을 확보하고, 자동 보안 시스템으로</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260707-0687.html">발산 셔츠룸 추천정보, 분위기 좋은 곳 고르는 방법</a>
+        <p class="post-item__summary">발산 셔츠룸은 최근 많은 관심을 받고 있는 유흥 공간으로 자리잡았다. 지역 특성상 교통이 편리하고 다양한 스타일의 업소가 운영 중이라 선택의 폭이 넓다. 처음 방문하는 사람이라면 분위기와 시스템을 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260707-0688.html">발산 셔츠룸 추천정보: 프리미엄 디자인과 편안함이 만나는 곳</a>
+        <p class="post-item__summary">발산 지역의 셔츠룸은 세련된 디자인과 편안한 착용감이 돋보이는 곳입니다. 특히 겨울철 인테리어가 따뜻하면서도 모던한 분위기를 자아내어 고객의 만족도를 높여 줍니다.</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260707-0689.html">발산 셔츠룸 분위기 좋은 모임을 위한 추천 정보</a>
+        <p class="post-item__summary">발산은 강서구 대표 상권으로 셔츠룸이 여러 곳 자리잡고 있다. 교통 접근성이 좋고 다양한 업종이 밀집해 있어 방문객들의 선택 폭이 넓은 편이다. 최근에는 합리적인 가격대를 갖춘 업소가 늘어나고 있어</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0297.html">발산 셔츠룸 추천정보 활용한 마포 럭셔리 단체 가라오케 예약 가이드 전략</a>
+        <p class="post-item__summary">비즈니스 목적의 연말 모임이나 대규모 친목 도모를 준비하다 보면 적절한 장소를 찾는 일부터 큰 숙제가 됩니다. 발산 셔츠룸 추천정보를 검토하다 보면 자연스럽게 인근 지역의 고품격 시설로 눈길이 가게</p>
+      </li>
+      </ul>
+    <nav class="pager">
+      <span class="pager__current">1</span>
+      <a class="pager__link" href="posts-2.html">2</a>
+      <a class="pager__link" href="posts-3.html">3</a>
+    </nav>
+    </main>
+  </div>
+</body>
+</html>
